@@ -1,0 +1,271 @@
+
+    <html>
+    <head>
+        <title>Grocery List</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background-color: #f5f5f5;
+            }
+            h1 {
+                color: #333;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background-color: white;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            th {
+                background-color: #4CAF50;
+                color: white;
+                padding: 12px;
+                text-align: left;
+                border-bottom: 2px solid #ddd;
+            }
+            td {
+                padding: 12px;
+                border-bottom: 1px solid #ddd;
+            }
+            tr:hover {
+                background-color: #f9f9f9;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Grocery List</h1>
+        <table border="1" class="dataframe" id="table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Quantity</th>
+      <th>Meal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>-</th>
+      <td>1.0</td>
+      <td>[-]</td>
+    </tr>
+    <tr>
+      <th>Ragu</th>
+      <td>1.0</td>
+      <td>[Ragu]</td>
+    </tr>
+    <tr>
+      <th>alface</th>
+      <td>1.0</td>
+      <td>[Salada com alface]</td>
+    </tr>
+    <tr>
+      <th>abóbora congelada</th>
+      <td>150.0</td>
+      <td>[Creme de coentros]</td>
+    </tr>
+    <tr>
+      <th>azeite</th>
+      <td>100.0</td>
+      <td>[Quiche de cogumelos e espinafres, Creme de coentros, PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>açúcar</th>
+      <td>0.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>carne picada</th>
+      <td>500.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>cenouras</th>
+      <td>300.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>cebola</th>
+      <td>150.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>coentros (frescos)</th>
+      <td>100.0</td>
+      <td>[Creme de coentros]</td>
+    </tr>
+    <tr>
+      <th>cogumelos frescos</th>
+      <td>300.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>cominhos moídos</th>
+      <td>0.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>curgete</th>
+      <td>450.0</td>
+      <td>[Creme de coentros]</td>
+    </tr>
+    <tr>
+      <th>dentes de alho</th>
+      <td>0.0</td>
+      <td>[Quiche de cogumelos e espinafres, Creme de coentros, PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>espinafres</th>
+      <td>170.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>farinha</th>
+      <td>200.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>feijão preto</th>
+      <td>350.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>sal</th>
+      <td>0.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>coentros (frescos)</th>
+      <td>2.0</td>
+      <td>[Sopa de cenoura e coentros, Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>gengibre</th>
+      <td>0.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>pimenta preta</th>
+      <td>0.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>limão</th>
+      <td>0.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>caldo de legumes</th>
+      <td>500.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>malagueta</th>
+      <td>0.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>margarina</th>
+      <td>90.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>milho</th>
+      <td>150.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>leite</th>
+      <td>100.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>mostarda dijon</th>
+      <td>0.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>nabo</th>
+      <td>100.0</td>
+      <td>[Creme de coentros]</td>
+    </tr>
+    <tr>
+      <th>natas de soja</th>
+      <td>200.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>cebola</th>
+      <td>50.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>ovos</th>
+      <td>0.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>pimenta</th>
+      <td>0.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>pimentos</th>
+      <td>0.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>queijo cheddar</th>
+      <td>150.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>mozzarella</th>
+      <td>100.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>lentilhas vermelhas</th>
+      <td>30.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>sal</th>
+      <td>0.0</td>
+      <td>[Quiche de cogumelos e espinafres, Quiche de cogumelos e espinafres, Creme de coentros, PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>salsa</th>
+      <td>20.0</td>
+      <td>[Quiche de cogumelos e espinafres]</td>
+    </tr>
+    <tr>
+      <th>natas</th>
+      <td>0.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>tomate em pedaços</th>
+      <td>400.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>manteiga</th>
+      <td>50.0</td>
+      <td>[Sopa de cenoura e coentros]</td>
+    </tr>
+    <tr>
+      <th>vinho branco</th>
+      <td>100.0</td>
+      <td>[PImentos recheados de Chilli]</td>
+    </tr>
+    <tr>
+      <th>água</th>
+      <td>845.0</td>
+      <td>[Quiche de cogumelos e espinafres, Creme de coentros]</td>
+    </tr>
+  </tbody>
+</table>
+    </body>
+    </html>
+    

@@ -1,0 +1,6 @@
+cookidoo_api
+asyncio
+aiohttp
+dotenv
+gspread
+google
