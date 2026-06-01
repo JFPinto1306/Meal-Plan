@@ -4,8 +4,8 @@ import pandas as pd
 import datetime
 from dotenv import load_dotenv
 import os
-from google import genai
 import json
+import anthropic
 
 def login_sheets():
     SCOPES = [
@@ -73,21 +73,33 @@ def run_llm(prompt):
     load_dotenv()
     api_key = os.environ.get("APIKEY")
 
-    client = genai.Client(api_key=api_key)
-    
-    print("Running LLM")
-    
-
-    res = client.models.generate_content(
-        model='gemini-2.5-flash', 
-        contents=prompt
-
+    client = anthropic.Anthropic(
+    # defaults to os.environ.get("ANTHROPIC_API_KEY")
+    api_key=api_key,
     )
-    return res    
+
+    message = client.messages.create(
+        model="claude-opus-4-7",
+        max_tokens=20000,
+        messages =[{"role": "user","content": [{"type": "text","text": prompt}]}],
+        thinking={
+            "type": "adaptive"
+        }
+    )
+    res = [mes for mes in message.content if type(mes) == anthropic.types.text_block.TextBlock][0].text
+
+    return res
+
+
 
 def update_meal_plan(sh,res):
     
-    output = json.loads(res.text.strip('```json'))
+    try:
+        output = json.loads(res.strip('```json').strip())
+    except json.JSONDecodeError:
+        print(f"Error decoding JSON: {res}")
+        return
+
     meals = pd.DataFrame(output)
     if 'Lunch (Main)' in meals.columns:
         meals = meals.T
@@ -142,7 +154,8 @@ def main():
             - We go to the office tuesdays and wednesdays, so food on those days should be easy to pack
             - We want to consume a total of at least 160g of protein every day, coming mostly from lunch. 
             
-            Return ONLY the json starting with ```json, never any added text.
+            Return ONLY the json starting with ```json, never any added text (including paragraphs and \´n).
+            Your output will be fed directly into a pd.DataFrame, so it needs to be properly formatted and parsable.
         """
     res = run_llm(prompt)
     

@@ -4,3 +4,5 @@ aiohttp
 dotenv
 gspread
 google
+anthropic
+pandas

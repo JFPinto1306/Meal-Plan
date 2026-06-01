@@ -37,7 +37,7 @@ def convert_ingredients_to_grocery_list(ingredient_list,to_buy):
     RETURN ONLY THE JSON, DO NOT RETURN ANY OTHER TEXT.
     """
     res = run_llm(prompt=prompt)
-    output = json.loads(res.text.strip('```json'))
+    output = json.loads(res.strip('```json'))
     return output['final_ingredients_list']
 
 async def get_ingredients_from_food(food,to_buy,recipe,groceries,cookidoo):
@@ -50,10 +50,6 @@ async def get_ingredients_from_food(food,to_buy,recipe,groceries,cookidoo):
                 
                 # Stripping name and finding a match in grocery list
                 name = ingredient.name.lower().strip()
-                #groceries_list = [x.lower().strip() for x in list(set(groceries['Produto']))]
-                #if name not in groceries_list:
-                #    print(f"{name} not found in grocery list, searching with LLM.")
-                #    name = find_ingredient_in_grocery_list(name,groceries_list).capitalize()
                 
                 # Getting quantity in g
                 if 'g' in ingredient.description:
